@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Bonus: the one-second ending — Method 2</title>
+<link rel="stylesheet" href="jp.css">
+</head>
+<body>
+<nav class="lnav">
+  <a href="jp-08-orient-corners.html">◀ Step 8</a>
+  <a href="jp-index.html">⌂ Method 2</a>
+  <span class="sp"></span>
+  <a href="jp-index.html">⌂ Method 2 — done</a>
+</nav>
+<div class="wrap">
+  <p class="kicker">Method 2 · J Perm beginner · Bonus</p>
+  <h1>Bonus: the one-second ending</h1>
+  <p class="mission">A party trick for the very last case — three edges to cycle, everything else solved. Seven moves,
+    one second, using a move this whole course never needed: the <strong>hidden middle slice</strong>.</p>
+
+  <p style="text-align:center;font-size:1.25rem;margin:1.6rem 0;">
+    <span class="mv">R2</span> <span class="mv">U'</span> <span class="mv">S'</span> <span class="mv">U2</span>
+    <span class="mv">S</span> <span class="mv">U'</span> <span class="mv">R2</span></p>
+
+  <h2>Meet the move you've never used: S</h2>
+  <p>Every move in this course turned an outer <em>face</em>. But a cube has three more layers — the hidden
+    <strong>middle slices</strong> sandwiched between the faces. <span class="mv">S</span> is the ring between the
+    front and the back: picture a <strong>ferris wheel facing you</strong>, carrying the top-left edge, the top-right
+    edge, their two basement cousins — and, surprisingly, four <em>centres</em>. Yes, slice turns are the one move
+    that carries centres along for the ride. Don't panic when you see it: by the end of the trick they're back.</p>
+
+  <h2>The trick: park → spin the wheel → retrieve</h2>
+  <p>Think of the 15-puzzle: you can't rotate pieces in place — you shuffle them <em>through the empty square</em>.
+    Same idea here. The algorithm is a sandwich:</p>
+  <p style="text-align:center;"><span class="mv">R2</span> &nbsp;…&nbsp;
+    <span class="mv">U'</span> <span class="mv">S'</span> <span class="mv">U2</span> <span class="mv">S</span>
+    <span class="mv">U'</span> &nbsp;…&nbsp; <span class="mv">R2</span></p>
+  <p>The first <span class="mv">R2</span> <strong>parks</strong> one edge in the basement, freeing a seat on top.
+    The middle five moves <strong>spin the wheel</strong> — top turns load the right passengers onto the ring,
+    the ring rotates them through the free seat. The last <span class="mv">R2</span> <strong>retrieves</strong>
+    the parked edge. Three edges rotate; nothing else (visibly) changes.</p>
+
+  <h2>When to use it</h2>
+  <div class="callout">
+    <p style="margin:0 0 .5rem"><strong>The case:</strong> the whole cube solved except <strong>three top edges</strong>,
+      each one seat off. Hold the cube so the <strong>solved edge is on the LEFT</strong>.</p>
+    <p style="margin:0">This algorithm sends <em>front → right → back → front</em>. If your three edges cycle the
+      <em>other</em> way, that's not a failure — just <strong>run it twice</strong>: the first run overshoots them
+      into exactly this case, and 14 moves is still faster than anything else you know.</p>
+  </div>
+
+  <!-- demo trainer: the last-3-edges case, solved by the S-slice trick (yellow on top) -->
+  <div class="trainer">
+    <div class="cube" id="cubeA"></div>
+    <p class="hint">drag to rotate · the solved edge is on the left · watch the ferris wheel between front and back</p>
+    <div class="badge-wrap"><span class="badge" id="badgeA">—</span></div>
+    <div class="badge-sub" id="subA">press ▶ to play the turn</div>
+    <div class="status" id="statusA">Three edges are each one seat off — front belongs right, right belongs back, back belongs front. The left edge (and everything else) is solved. Press ▶.</div>
+    <div class="stepcount" id="countA">Turn 0 of 7</div>
+    <div class="util">
+      <button class="u" id="backA">◀ Back</button>
+      <button class="u" id="repeatA">↻ Repeat turn</button>
+      <button class="u go" id="nextA">▶ Next turn</button>
+      <button class="u" id="resetA">⟲ Start over</button>
+    </div>
+    <div class="speed">🐢 slow <input type="range" id="speedA" min="1" max="10" value="3"> fast 🐇</div>
+  </div>
+
+  <div class="callout"><strong>Why "one second"?</strong> Speedcubers know this case as a <em>U-permutation</em>, and
+    this slice version is a favourite because the seven moves flow as two finger flicks and a wrist roll. You won't do
+    it in one second on day one — but even slowly, it beats the 11-move Step-6 cycle every time this case appears.</div>
+
+  <p style="color:var(--muted);font-size:.92rem;">Fine print for the curious: on a normal cube this trick is
+    invisibly clean, but it secretly leaves the top and right <em>centres twisted in place</em> — you'd only ever
+    catch it on a picture cube. (Verified in our simulator: only the three edges move; run the algorithm six times
+    and even the centre twists come back around.)</p>
+
+  <p>Source: seen in <a href="https://www.youtube.com/shorts/vobGb7_AFX0" target="_blank" rel="noopener">Eddievak's
+    short “Solve The Last 3 Pieces (in 1 SECOND)”</a> — this page unpacks why it works.</p>
+
+  <nav class="lnav" style="border-bottom:none;border-top:1px solid var(--rule);margin-top:1.4rem;">
+    <a href="jp-08-orient-corners.html">◀ Step 8</a> <a href="jp-index.html">⌂ Method 2</a><span class="sp"></span> <a href="jp-index.html">⌂ Method 2 — done</a>
+  </nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+  onerror="document.getElementById('cubeA').innerHTML='&lt;p style=\'padding:1.5rem;text-align:center;color:#b03a2e\'&gt;Could not load the 3D engine — check internet and reload.&lt;/p&gt;'"></script>
+<script src="cube3d.js?v=14-slices"></script>
+<script src="stepper.js?v=3-slices"></script>
+<script>
+  // The S-slice U-perm: R2 U' S' U2 S U' R2 — a 7-move 3-edge cycle (UF→UR→UB, UL fixed).
+  // Verified move-by-move in tools/one-second-trick.js: pure edge 3-cycle, corners untouched,
+  // only U+R centres twist in place (invisible on a normal cube). Setup = the inverse alg.
+  makeStepper({ id:'A',
+    setup: ["R2","U","S'","U2","S","U","R2"],
+    intro: "Three edges are each one seat off — front belongs right, right belongs back, back belongs front. The left edge (and everything else) is solved. Press ▶.",
+    done:  "SOLVED in seven moves. Park an edge, spin the hidden ring, retrieve — the three edges rotate through the empty seat, just like a 15-puzzle.",
+    steps: [
+      {mv:"R2", say:"PARK. Half-turn the right face — the top-right edge drops to the bottom-right, into the basement. Its top seat is now free."},
+      {mv:"U'", say:"Spin the top a quarter — the front edge slides into the free top-right seat. (That's actually its home — but it'll take one full ride on the wheel before it settles there.)"},
+      {mv:"S'", say:"THE HIDDEN RING. A brand-new kind of move: the middle slice between front and back spins like a ferris wheel. The basement edge rides up the right side onto the top, the top edges shuffle round one seat — and yes, the centres ride along. They'll be back."},
+      {mv:"U2", say:"Half-spin the top — lining up the next passengers for the wheel's return trip."},
+      {mv:"S",  say:"The ring spins back: passengers hop off on top, and one edge rides down to the basement, ready for pick-up."},
+      {mv:"U'", say:"Spin the top a quarter — front, back and left all click home. Top-right holds a stranger: the basement's own edge, keeping the seat warm."},
+      {mv:"R2", say:"RETRIEVE. Half-turn the right face — the stranger drops back to the basement, and the parked edge pops up top-right. SOLVED — seven moves, one second with practice."}
+    ]
+  });
+</script>
+  <script src="home.js?v=1"></script>
+  <script src="timer.js?v=2"></script>
+</body>
+</html>

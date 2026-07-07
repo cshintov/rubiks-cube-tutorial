@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>The middle layer — Method 2: J Perm beginner</title>
+<link rel="stylesheet" href="jp.css">
+</head>
+<body>
+<nav class="lnav">
+  <a href="jp-03-white-corners.html">◀ Step 3</a>
+  <a href="jp-index.html">⌂ Method 2</a>
+  <span class="sp"></span>
+  <a href="jp-05-yellow-cross.html">Step 5 — next ▶</a>
+</nav>
+<div class="wrap">
+  <p class="kicker">Method 2 · J Perm beginner · Step 4 of 8</p>
+  <h1>The middle layer</h1>
+  <p class="mission">Send each non-yellow top edge into its side slot — same trigger, just aimed left or right.</p>
+
+  <h2>Aim the edge, then trigger it down</h2>
+  <p>Yellow is on top now. Find an edge on the top with no yellow on it — that edge belongs in the middle. Spin the top until its front colour matches the centre under it, making a little upside-down T.</p>
+  <p>Now decide which way it goes: if it needs to go right, first move it AWAY to the left, then take the corner out with your right hand and reinsert with your left (R U R' U', L' U' L U); if it needs to go left, mirror it — move it away to the right, then take the corner out with your left hand and reinsert with your right. The four moves weave the edge straight into its slot.</p>
+
+  <div class="callout">A slot already full with the wrong piece? Pop any edge into that slot to knock the wrong one out up top, then aim it and insert it properly.</div>
+
+  <!-- demo trainer -->
+  <div class="trainer">
+    <div class="cube" id="cubeA"></div>
+    <p class="hint">drag to rotate · an edge drops into the middle row</p>
+    <div class="badge-wrap"><span class="badge" id="badgeA">—</span></div>
+    <div class="badge-sub" id="subA">press ▶ to play the turn</div>
+    <div class="status" id="statusA">Two layers nearly done — one middle edge still needs to drop into its slot. Press ▶ to weave it down from the top.</div>
+    <div class="stepcount" id="countA">Turn 0 of 8</div>
+    <div class="util">
+      <button class="u" id="backA">◀ Back</button>
+      <button class="u" id="repeatA">↻ Repeat turn</button>
+      <button class="u go" id="nextA">▶ Next turn</button>
+      <button class="u" id="resetA">⟲ Start over</button>
+    </div>
+    <div class="speed">🐢 slow <input type="range" id="speedA" min="1" max="10" value="3"> fast 🐇</div>
+  </div>
+
+  <p>Place all four middle edges and two full layers are done. Only the yellow face is left — and that's where the trigger really earns its keep.</p>
+  <nav class="lnav" style="border-bottom:none;border-top:1px solid var(--rule);margin-top:1.4rem;">
+    <a href="jp-03-white-corners.html">◀ Step 3</a> <a href="jp-index.html">⌂ Method 2</a><span class="sp"></span> <a href="jp-05-yellow-cross.html">Step 5 — next ▶</a>
+  </nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+  onerror="document.getElementById('cubeA').innerHTML='&lt;p style=\'padding:1.5rem;text-align:center;color:#b03a2e\'&gt;Could not load the 3D engine — check internet and reload.&lt;/p&gt;'"></script>
+<script src="cube3d.js?v=14-slices"></script>
+<script src="stepper.js?v=3-slices"></script>
+<script>
+  makeStepper({ id:'A',
+    setup:["R","U","R'","U","R","U2","R'","U2","U","R","U'","L'","U","R'","U'","L","F'","U'","F","U","R","U","R'","U'"],
+    intro: "Two layers nearly done — one middle edge still needs to drop into its slot. Press ▶ to weave it down from the top.",
+    done:  "Seated — both colours match their centres, and now both bottom layers are complete. The yellow top is still scrambled — that's all that's left. That was the right-insert built from the four moves: move it away, then take the corner out with your right hand and reinsert with your left (mirror it for a left slot).",
+    steps:[
+      { mv:"U",  say:"U — turn the top AWAY from the slot, parking the edge to the side." },
+      { mv:"R",  say:"R — lift the right face, opening the front-right slot." },
+      { mv:"U'", say:"U-dash — spin the top back, sliding the edge toward the opening." },
+      { mv:"R'", say:"R-dash — close the right face; the edge is parked against the side." },
+      { mv:"U'", say:"U-dash — line the edge up over the front for the final tuck." },
+      { mv:"F'", say:"F-dash — lift the front face, opening the slot from the front." },
+      { mv:"U",  say:"U — feed the edge into the opening." },
+      { mv:"F",  say:"F — close the front. The edge drops into the middle row. Two layers!" }
+    ]
+  });
+</script>
+  <script src="home.js?v=1"></script>
+  <script src="timer.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Orient the last corners → solved — Method 2</title>
+<link rel="stylesheet" href="jp.css">
+</head>
+<body>
+<nav class="lnav">
+  <a href="jp-07-place-corners.html">◀ Step 7</a>
+  <a href="jp-index.html">⌂ Method 2</a>
+  <span class="sp"></span>
+  <a href="jp-09-the-one-second-trick.html">Bonus: the one-second ending ▶</a>
+</nav>
+<div class="wrap">
+  <p class="kicker">Method 2 · J Perm beginner · Step 8 of 8</p>
+  <h1>Orient the last corners → solved</h1>
+  <p class="mission">Every corner is in its right spot, but some still show yellow on the side. One foolproof move —
+    the four-move trigger you already know — finishes the cube.</p>
+
+  <h2>First, turn the whole cube upside down</h2>
+  <p>Once you get to this step, <strong>turn everything upside down</strong> so the last-layer corners sit on the
+    <strong>bottom</strong> — you'll see white on top now. That's exactly how J Perm does it, and it's what lets the
+    sexy move do the work. Now you solve the corners <strong>one by one</strong>.</p>
+
+  <h2>The four moves with your right hand — until each corner is solved</h2>
+  <p>Look at the <strong>front-right-bottom</strong> corner. Do the
+    <span class="trigger-badge">four moves with your right hand</span> — the sexy move
+    <span class="mv">R</span> <span class="mv">U</span> <span class="mv">R'</span> <span class="mv">U'</span> — and
+    <em>repeat it until that corner is solved</em> (its yellow faces down). It usually takes two or four rounds.</p>
+  <p>Then the one rule that matters most: <strong>bring the next corner over by turning the bottom layer</strong>
+    (<span class="mv">D</span>) — <em>don't rotate the whole cube, or you'll mess up the corners you already finished.</em>
+    Solve each one the same way, turning only the bottom between them. When the last corner drops yellow-down, the whole
+    cube clicks together — solved.</p>
+
+  <div class="callout"><strong>Trust the mess.</strong> While you repeat the four moves, the top will look wrecked —
+    that's completely normal. The instant a corner's yellow is down and you turn the bottom to the next, it all comes
+    back. Keep going until the last one.</div>
+
+  <!-- demo trainer (cube flipped: white on top, yellow corners on the bottom — J Perm's holding) -->
+  <div class="trainer">
+    <div class="cube" id="cubeA"></div>
+    <p class="hint">drag to rotate · the cube is flipped (white on top) · repeat R U R' U' to solve each bottom corner — trust the mess</p>
+    <div class="badge-wrap"><span class="badge" id="badgeA">—</span></div>
+    <div class="badge-sub" id="subA">press ▶ to play the turn</div>
+    <div class="status" id="statusA">Cube flipped — the yellow corners are on the bottom now, and two still need solving. Press ▶ to do the four moves.</div>
+    <div class="stepcount" id="countA">Turn 0 of 28</div>
+    <div class="util">
+      <button class="u" id="backA">◀ Back</button>
+      <button class="u" id="repeatA">↻ Repeat turn</button>
+      <button class="u go" id="nextA">▶ Next turn</button>
+      <button class="u" id="resetA">⟲ Start over</button>
+    </div>
+    <div class="speed">🐢 slow <input type="range" id="speedA" min="1" max="10" value="3"> fast 🐇</div>
+  </div>
+
+  <p>That's the whole cube — solved with one method, built almost entirely from a single four-move trigger. Take a
+    breath, scramble it, and run the whole thing again. Then treat yourself to a party trick:
+    <a href="jp-09-the-one-second-trick.html">the one-second ending</a>.</p>
+  <nav class="lnav" style="border-bottom:none;border-top:1px solid var(--rule);margin-top:1.4rem;">
+    <a href="jp-07-place-corners.html">◀ Step 7</a> <a href="jp-index.html">⌂ Method 2</a><span class="sp"></span> <a href="jp-09-the-one-second-trick.html">Bonus: the one-second ending ▶</a>
+  </nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+  onerror="document.getElementById('cubeA').innerHTML='&lt;p style=\'padding:1.5rem;text-align:center;color:#b03a2e\'&gt;Could not load the 3D engine — check internet and reload.&lt;/p&gt;'"></script>
+<script src="cube3d.js?v=14-slices"></script>
+<script src="stepper.js?v=3-slices"></script>
+<script>
+  // J Perm's actual finish: cube flipped (white up, yellow corners down), repeat the sexy move R U R' U'
+  // until each bottom corner is solved, turning the BOTTOM (D) to bring the next corner over.
+  // Verified in /tmp/verify-sexy-min.js: 28 moves, uses ONLY R U R' U' + D, ends fully solved.
+  makeStepper({ id:'A',
+    colors: { U:0xfdfdfd, D:0xffd500 },  // white on top, yellow on the bottom — J Perm's upside-down holding
+    setup: ["D'","U","R","U'","R'","U","R","U'","R'","U","R","U'","R'","U","R","U'","R'","D'","U","R","U'","R'","U","R","U'","R'","D'","D'"],
+    intro: "Cube flipped — the yellow corners are on the bottom now, and two still need solving. Press ▶ to do the four moves.",
+    done:  "Solved! Every corner dropped yellow-down and the whole cube is complete — finished with one method, built almost entirely from the four-move trigger R U R' U'.",
+    steps: [
+      {mv:"D",  say:"The cube is flipped — yellow corners on the bottom. This front-right corner is already solved, so turn the bottom to the next."},
+      {mv:"D",  say:"This one's solved too — turn the bottom once more. Now an unsolved corner sits at the front-right."},
+      {mv:"R",  say:"The four moves with your right hand: R …"},
+      {mv:"U",  say:"… U …"},
+      {mv:"R'", say:"… R-dash …"},
+      {mv:"U'", say:"… U-dash. That's one round of R U R' U'."},
+      {mv:"R",  say:"Do the four moves again — R …"},
+      {mv:"U",  say:"… U …"},
+      {mv:"R'", say:"… R-dash …"},
+      {mv:"U'", say:"… U-dash — and this corner's yellow is now on the bottom. Solved."},
+      {mv:"D",  say:"Turn the BOTTOM layer to bring the next corner over — don't rotate the whole cube, or you'll undo your work."},
+      {mv:"R",  say:"Same four moves on this corner — R …"},
+      {mv:"U",  say:"… U …"},
+      {mv:"R'", say:"… R-dash …"},
+      {mv:"U'", say:"… U-dash …"},
+      {mv:"R",  say:"… again, R …"},
+      {mv:"U",  say:"… U …"},
+      {mv:"R'", say:"… R-dash …"},
+      {mv:"U'", say:"… U-dash …"},
+      {mv:"R",  say:"… again, R …"},
+      {mv:"U",  say:"… U …"},
+      {mv:"R'", say:"… R-dash …"},
+      {mv:"U'", say:"… U-dash …"},
+      {mv:"R",  say:"… once more, R …"},
+      {mv:"U",  say:"… U …"},
+      {mv:"R'", say:"… R-dash …"},
+      {mv:"U'", say:"… U-dash — that corner's done (this one needed four rounds)."},
+      {mv:"D",  say:"A final turn of the bottom — every corner is yellow-down and the cube is SOLVED."}
+    ]
+  });
+</script>
+  <script src="home.js?v=1"></script>
+  <script src="timer.js?v=2"></script>
+</body>
+</html>

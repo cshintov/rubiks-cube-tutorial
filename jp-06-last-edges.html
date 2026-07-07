@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Place the last edges — Method 2 · J Perm beginner</title>
+<link rel="stylesheet" href="jp.css">
+</head>
+<body>
+<nav class="lnav">
+  <a href="jp-05-yellow-cross.html">◀ Step 5</a>
+  <a href="jp-index.html">⌂ Method 2</a>
+  <span class="sp"></span>
+  <a href="jp-07-place-corners.html">Step 7 — next ▶</a>
+</nav>
+<div class="wrap">
+  <p class="kicker">Method 2 · J Perm beginner · Step 6 of 8</p>
+  <h1>Place the last edges</h1>
+  <p class="mission">Line up the yellow edges with their centres — one edge 3-cycle does it.</p>
+
+  <h2>Match each edge to its centre</h2>
+  <p>The yellow cross is done, but the four top edges may point at the wrong centres. The colour on the SIDE of each edge has to match the centre it sits above. One short cycle shuffles three edges at a time until all four agree with their centres. Here it is:</p>
+
+  <p style="text-align:center"><span class="alg">R U R' U R U2 R'</span> &nbsp;then&nbsp; <span class="mv">U</span> or <span class="mv">U2</span></p>
+
+  <p>Run those seven moves, then turn the <strong>top layer</strong> — <span class="mv">U</span> or <span class="mv">U2</span> — to slide the edges onto their centres (which one you need depends on the case). The seven moves map onto what J Perm shows by hand: <strong>right side up</strong> (<span class="mv">R</span>), <strong>top to the left</strong> (<span class="mv">U</span>), <strong>right side back down</strong> (<span class="mv">R'</span>), <strong>top to the left again</strong> (<span class="mv">U</span>), <strong>right side up</strong> once more (<span class="mv">R</span>), then swing the top round and tuck the right side back (<span class="mv">U2</span> <span class="mv">R'</span>). It cycles three top edges into place, leaving the fourth — and every layer below — untouched.</p>
+
+  <p>First, as J Perm puts it, spin the top to line up as many edges as you can with their centres. If only two line up, hold those two solved ones in place and run the cycle to swap the rest. If the two that need swapping are across from each other (or none line up), just do the algorithm from anywhere; that creates a matched pair, then re-hold and run it again.</p>
+
+  <div class="callout">Order matters in this method: we finish the <strong>EDGES first</strong>, then place the corners (Step 7) and flip them (Step 8). Doing edges first keeps the corner step simple later.</div>
+
+  <!-- demo trainer -->
+  <div class="trainer">
+    <div class="cube" id="cubeA"></div>
+    <p class="hint">drag to rotate · the last edges cycle into place</p>
+    <div class="badge-wrap"><span class="badge" id="badgeA">—</span></div>
+    <div class="badge-sub" id="subA">press ▶ to play the turn</div>
+    <div class="status" id="statusA">The yellow cross is done, but the top edges don't match their centres yet — and the corners are still loose. Press ▶ to cycle the edges into place.</div>
+    <div class="stepcount" id="countA">Turn 0 of 8</div>
+    <div class="util">
+      <button class="u" id="backA">◀ Back</button>
+      <button class="u" id="repeatA">↻ Repeat turn</button>
+      <button class="u go" id="nextA">▶ Next turn</button>
+      <button class="u" id="resetA">⟲ Start over</button>
+    </div>
+    <div class="speed">🐢 slow <input type="range" id="speedA" min="1" max="10" value="3"> fast 🐇</div>
+  </div>
+
+  <p>With every edge sitting over its matching centre, the top cross is fully placed. The corners are still loose — Step 7 cycles them into their right spots.</p>
+  <nav class="lnav" style="border-bottom:none;border-top:1px solid var(--rule);margin-top:1.4rem;">
+    <a href="jp-05-yellow-cross.html">◀ Step 5</a> <a href="jp-index.html">⌂ Method 2</a><span class="sp"></span> <a href="jp-07-place-corners.html">Step 7 — next ▶</a>
+  </nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+  onerror="document.getElementById('cubeA').innerHTML='&lt;p style=\'padding:1.5rem;text-align:center;color:#b03a2e\'&gt;Could not load the 3D engine — check internet and reload.&lt;/p&gt;'"></script>
+<script src="cube3d.js?v=14-slices"></script>
+<script src="stepper.js?v=3-slices"></script>
+<script>
+  makeStepper({ id:'A',
+    setup:["U","R","U'","L'","U","R'","U'","L","U2","R","U2","R'","U'","R","U'","R'"],
+    intro: "The yellow cross is done, but the top edges don't match their centres yet — and the corners are still loose. Press ▶ to cycle the edges into place.",
+    done:  "The edges are placed — each one now matches its centre. But look: the CORNERS are still out of their spots. That's the next two steps. (In this method the edges are finished before the corners.)",
+    steps:[
+      { mv:"R",  say:"R — right side up. The algorithm is R U R' U R U2 R'…" },
+      { mv:"U",  say:"U — top layer to the left." },
+      { mv:"R'", say:"R-dash — right side back down." },
+      { mv:"U",  say:"U — top layer to the left again." },
+      { mv:"R",  say:"R — right side up once more." },
+      { mv:"U2", say:"U2 — swing the top all the way round." },
+      { mv:"R'", say:"R-dash — tuck the right side back down. That's the seven-move algorithm." },
+      { mv:"U2", say:"U2 — now align the top layer (U or U2) to slide the edges onto their centres. Done." }
+    ]
+  });
+</script>
+  <script src="home.js?v=1"></script>
+  <script src="timer.js?v=2"></script>
+</body>
+</html>

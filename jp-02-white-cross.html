@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>The white cross — Method 2</title>
+<link rel="stylesheet" href="jp.css">
+</head>
+<body>
+<nav class="lnav">
+  <a href="jp-01-the-trigger.html">◀ Step 1</a>
+  <a href="jp-index.html">⌂ Method 2</a>
+  <span class="sp"></span>
+  <a href="jp-03-white-corners.html">Step 3 — next ▶</a>
+</nav>
+<div class="wrap">
+  <p class="kicker">Method 2 · J Perm beginner · Step 2 of 8</p>
+  <h1>The white cross</h1>
+  <p class="mission">Hold white on top. Drop each white edge under its matching centre, then spin it up.</p>
+
+  <h2>Match, then drop</h2>
+  <p>Hold the cube with the white centre on top. The simple case: find a white edge on the bottom layer, slide it along
+    the bottom until it sits under the centre of its matching colour, then turn that face <strong>180°</strong> to bring
+    it straight up into the cross. No trigger here — just common sense.</p>
+
+  <p>If the two colours are <strong>swapped</strong> (an edge up top with white pointing sideways), move it out to the
+    side, turn the top, bring it up, then put everything back the right way round.</p>
+
+  <p>And if a white piece is stuck in the middle row, drop it down into the bottom layer out of the way first — then
+    solve it the usual way, matching its side colour to the centre.</p>
+
+  <p>When the cross is finished, turn the <strong>whole cube over</strong> so white is on the <strong>bottom</strong>.
+    It stays there for the rest of the solve — every later move happens up top and can't disturb it.</p>
+
+  <!-- demo trainer -->
+  <div class="trainer">
+    <div class="cube" id="cubeA"></div>
+    <p class="hint">drag to rotate · slide a white edge up into the cross</p>
+    <div class="badge-wrap"><span class="badge" id="badgeA">—</span></div>
+    <div class="badge-sub" id="subA">press ▶ to play the turn</div>
+    <div class="status" id="statusA">One white edge is still stuck in the middle row. Press ▶ to lift it up.</div>
+    <div class="stepcount" id="countA">Turn 0 of 1</div>
+    <div class="util">
+      <button class="u" id="backA">◀ Back</button>
+      <button class="u" id="repeatA">↻ Repeat turn</button>
+      <button class="u go" id="nextA">▶ Next turn</button>
+      <button class="u" id="resetA">⟲ Start over</button>
+    </div>
+    <div class="speed">🐢 slow <input type="range" id="speedA" min="1" max="10" value="3"> fast 🐇</div>
+  </div>
+
+  <p>That's the cross — no algorithm, just find a white piece, match it under its centre, and drop it up. Flip the cube
+    white-side-down and you're ready for the corners.</p>
+  <nav class="lnav" style="border-bottom:none;border-top:1px solid var(--rule);margin-top:1.4rem;">
+    <a href="jp-01-the-trigger.html">◀ Step 1</a> <a href="jp-index.html">⌂ Method 2</a><span class="sp"></span> <a href="jp-03-white-corners.html">Step 3 — next ▶</a>
+  </nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+  onerror="document.getElementById('cubeA').innerHTML='&lt;p style=\'padding:1.5rem;text-align:center;color:#b03a2e\'&gt;Could not load the 3D engine — check internet and reload.&lt;/p&gt;'"></script>
+<script src="cube3d.js?v=14-slices"></script>
+<script src="stepper.js?v=3-slices"></script>
+<script>
+  makeStepper({ id:'A',
+    setup: ["L2","U","F2","U","B2","U'","R2","F'"],
+    intro: "One white edge is still stuck in the middle row. Press ▶ to lift it up.",
+    done:  "That's the cross taking shape — a white edge swung up to join the others. Build all four the same way, then flip the cube so white sits on the bottom for good.",
+    steps: [
+      { mv:"F", say:"The white edge sits in the middle row with white facing out the side. One turn of the FRONT face swings it up into the cross, white now pointing the right way." }
+    ]
+  });
+</script>
+  <script src="home.js?v=1"></script>
+  <script src="timer.js?v=2"></script>
+</body>
+</html>

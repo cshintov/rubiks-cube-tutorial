@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Place the last corners — Method 2</title>
+<link rel="stylesheet" href="jp.css">
+</head>
+<body>
+<nav class="lnav">
+  <a href="jp-06-last-edges.html">◀ Step 6</a>
+  <a href="jp-index.html">⌂ Method 2</a>
+  <span class="sp"></span>
+  <a href="jp-08-orient-corners.html">Step 8 — next ▶</a>
+</nav>
+<div class="wrap">
+  <p class="kicker">Method 2 · J Perm beginner · Step 7 of 8</p>
+  <h1>Place the last corners</h1>
+  <p class="mission">One short trigger-built algorithm cycles three corners until each sits in its right spot.</p>
+
+  <h2>Get all the corners into their correct spots</h2>
+  <p>The edges are done — now the goal is simply to <strong>get every corner into its correct spot</strong>. This step only
+    cares about position, not which way the corner faces; the yellow-up twist comes last. The algorithm (the "Niklas") is
+    <span class="mv">U</span> <span class="mv">R</span> <span class="mv">U'</span> <span class="mv">L'</span>
+    <span class="mv">U</span> <span class="mv">R'</span> <span class="mv">U'</span> <span class="mv">L</span> — it cycles three corners and leaves one alone.</p>
+
+  <p>J Perm's rule: if only one corner is already correct, <strong>hold it at the front-right</strong> and run the algorithm.
+    If none are correct, just do this algorithm from anywhere to make one — then hold that corner at the front-right and go
+    again. Because we did the edges first, you only ever see 0, 1, or 4 corners correct — never the awkward two-swap.</p>
+
+  <!-- demo trainer -->
+  <div class="trainer">
+    <div class="cube" id="cubeA"></div>
+    <p class="hint">drag to rotate · the algorithm cycles three corners; watch one land in its correct spot</p>
+    <div class="badge-wrap"><span class="badge" id="badgeA">—</span></div>
+    <div class="badge-sub" id="subA">press ▶ to play the turn</div>
+    <div class="status" id="statusA">No corner is correct yet — so we do the algorithm from anywhere to make one. Press ▶ to run the cycle once.</div>
+    <div class="stepcount" id="countA">Turn 0 of 8</div>
+    <div class="util">
+      <button class="u" id="backA">◀ Back</button>
+      <button class="u" id="repeatA">↻ Repeat turn</button>
+      <button class="u go" id="nextA">▶ Next turn</button>
+      <button class="u" id="resetA">⟲ Start over</button>
+    </div>
+    <div class="speed">🐢 slow <input type="range" id="speedA" min="1" max="10" value="3"> fast 🐇</div>
+  </div>
+
+  <p>A corner is in its correct spot once its two side colours match the centres beside it. Spot that one, hold it at the
+    front-right, and one more run of the same algorithm drops the rest into their spots. After that every corner is in the
+    right spot — but not necessarily flipped correctly. Twisting them yellow-up is the last step.</p>
+  <nav class="lnav" style="border-bottom:none;border-top:1px solid var(--rule);margin-top:1.4rem;">
+    <a href="jp-06-last-edges.html">◀ Step 6</a> <a href="jp-index.html">⌂ Method 2</a><span class="sp"></span> <a href="jp-08-orient-corners.html">Step 8 — next ▶</a>
+  </nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+  onerror="document.getElementById('cubeA').innerHTML='&lt;p style=\'padding:1.5rem;text-align:center;color:#b03a2e\'&gt;Could not load the 3D engine — check internet and reload.&lt;/p&gt;'"></script>
+<script src="cube3d.js?v=14-slices"></script>
+<script src="stepper.js?v=3-slices"></script>
+<script>
+  makeStepper({ id:'A',
+    setup: ["U","R","U'","L'","U","R'","U'","L","U","U","R","U'","L'","U","R'","U'","L","U'"],
+    intro: "No corner is correct yet — so we do the algorithm from anywhere to make one. Press ▶ to run the cycle once.",
+    done:  "One corner is now in its correct spot (its side colours match the centres). Hold THAT corner at the front-right and run the same algorithm again to drop the other three into their spots. Every corner ends up in the right place — but not necessarily flipped correctly; twisting them yellow-up is the last step.",
+    steps: [{mv:"U",say:"U — set up the cycle."},{mv:"R",say:"R — right face up."},{mv:"U'",say:"U-dash — top back."},{mv:"L'",say:"L-dash — left face up."},{mv:"U",say:"U — top."},{mv:"R'",say:"R-dash — right face down."},{mv:"U'",say:"U-dash — top back."},{mv:"L",say:"L — left face down. One corner lands in its correct spot."}]
+  });
+</script>
+  <script src="home.js?v=1"></script>
+  <script src="timer.js?v=2"></script>
+</body>
+</html>

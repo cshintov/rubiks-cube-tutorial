@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>The one move you build everything from — Method 2</title>
+<link rel="stylesheet" href="jp.css">
+</head>
+<body>
+<nav class="lnav">
+  <a href="jp-index.html">⌂ Method 2</a>
+  <span class="sp"></span>
+  <a href="jp-02-white-cross.html">Step 2 — next ▶</a>
+</nav>
+<div class="wrap">
+  <p class="kicker">Method 2 · J Perm beginner · Step 1 of 8</p>
+  <h1>The one move you build everything from</h1>
+  <p class="mission">Method 2 runs on a single four-move trigger. Learn it now — every step ahead reuses it.</p>
+
+  <h2>Meet the trigger</h2>
+  <p>The whole method is built on <span class="trigger-badge">four moves with your right hand</span> — a really important
+    sequence that helps with everything else: <span class="mv">R</span> <span class="mv">U</span> <span class="mv">R'</span> <span class="mv">U'</span>. In plain words: turn the right side up,
+    the top, the right side back down, the top again. That's it — cubers also call it the "sexy move."</p>
+
+  <p>There's a mirror — the same idea with your left hand: <span class="mv">L'</span> <span class="mv">U'</span> <span class="mv">L</span> <span class="mv">U</span>.
+    You'll reach for whichever side the piece is on.</p>
+
+  <p>Here's the magic of it: do the trigger <strong>six times in a row</strong> and the cube returns to exactly where it
+    started. So you can never break anything by trying it — repeat freely, watch what shifts, and back yourself out.</p>
+
+  <p>This one pattern, dropped into the right spot, does almost the entire solve: it places white corners, fills the
+    middle layer, grows the yellow cross, and twists the last corners home. Learn these four moves and you've learned
+    most of the cube.</p>
+
+  <!-- demo trainer -->
+  <div class="trainer">
+    <div class="cube" id="cubeA"></div>
+    <p class="hint">drag to rotate · this is R U R' U' — the move behind everything</p>
+    <div class="badge-wrap"><span class="badge" id="badgeA">—</span></div>
+    <div class="badge-sub" id="subA">press ▶ to play the turn</div>
+    <div class="status" id="statusA">This is the trigger R U R' U'. Press ▶ to watch it once.</div>
+    <div class="stepcount" id="countA">Turn 0 of 4</div>
+    <div class="util">
+      <button class="u" id="backA">◀ Back</button>
+      <button class="u" id="repeatA">↻ Repeat turn</button>
+      <button class="u go" id="nextA">▶ Next turn</button>
+      <button class="u" id="resetA">⟲ Start over</button>
+    </div>
+    <div class="speed">🐢 slow <input type="range" id="speedA" min="1" max="10" value="3"> fast 🐇</div>
+  </div>
+
+  <p>That's the entire foundation. Keep the four moves with your right hand — <span class="mv">R</span> <span class="mv">U</span> <span class="mv">R'</span> <span class="mv">U'</span> —
+    in your hands; the rest of Method 2 is just knowing where to aim them.</p>
+  <nav class="lnav" style="border-bottom:none;border-top:1px solid var(--rule);margin-top:1.4rem;">
+    <a href="jp-index.html">⌂ Method 2</a><span class="sp"></span> <a href="jp-02-white-cross.html">Step 2 — next ▶</a>
+  </nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+  onerror="document.getElementById('cubeA').innerHTML='&lt;p style=\'padding:1.5rem;text-align:center;color:#b03a2e\'&gt;Could not load the 3D engine — check internet and reload.&lt;/p&gt;'"></script>
+<script src="cube3d.js?v=14-slices"></script>
+<script src="stepper.js?v=3-slices"></script>
+<script>
+  makeStepper({ id:'A',
+    setup: [],
+    intro: "This is the trigger R U R' U'. Press ▶ to watch it once.",
+    done:  "That's the whole trigger — R U R' U'. Repeat it six times and the cube returns to solved, so it's always safe to try. Every step from here is just this move (or its mirror) used in the right spot.",
+    steps: [{mv:"R",say:"R — turn the right side up."},{mv:"U",say:"U — turn the top."},{mv:"R'",say:"R-dash — right side back down."},{mv:"U'",say:"U-dash — top again. That's the four moves with your right hand."}]
+  });
+</script>
+  <script src="home.js?v=1"></script>
+  <script src="timer.js?v=2"></script>
+</body>
+</html>

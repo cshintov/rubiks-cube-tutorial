@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Learn to Solve a Rubik's Cube — The Beginner Method</title>
+<link rel="stylesheet" href="jp.css">
+<style>
+  ol.steps { list-style:none; margin:1.4rem 0 0; padding:0; counter-reset:s; }
+  ol.steps li { border-top:1px solid var(--rule); padding:1rem 0; display:flex; gap:.9rem; align-items:baseline; }
+  ol.steps li:first-child { border-top:none; }
+  ol.steps .n { font-family:"SF Mono",ui-monospace,Menlo,monospace; color:var(--accent); font-weight:800; min-width:1.6em; }
+  ol.steps .t { font-weight:600; }
+  ol.steps .d { color:var(--muted); font-size:.92rem; }
+  ol.steps a { text-decoration:none; }
+  ol.steps a:hover .t { text-decoration:underline; }
+</style>
+</head>
+<body>
+<nav class="lnav">
+  <a href="jp-01-the-trigger.html">Start ▶</a>
+</nav>
+<div class="wrap">
+  <p class="kicker">Learn to solve a Rubik's cube · the beginner method</p>
+  <h1>Solve a Rubik's cube — one move, the whole cube</h1>
+  <p class="mission">An interactive, beginner-friendly course based on J Perm's method — the most-watched cube
+    tutorial there is. Almost the entire solve is built from a single four-move trigger,
+    <span class="mv">R U R' U'</span>, and its mirror. Learn one idea deeply, then reuse it everywhere.</p>
+
+  <div class="callout">
+    <h3>Why this is the method to learn</h3>
+    <ul style="margin:.3rem 0 0;padding-left:1.2rem">
+      <li><strong>One trigger does (almost) everything.</strong> The white corners, the middle layer, the yellow
+        cross, and the final corner orientation are all the same <span class="mv">R U R' U'</span> pattern, aimed at
+        a different spot. Far less to memorise — you learn one move and reuse it.</li>
+      <li><strong>Taught in plain language.</strong> "The four moves with your right hand," "turn the bottom, don't
+        rotate the whole cube" — with the notation alongside, for reference rather than for first contact.</li>
+      <li><strong>An order that avoids the traps.</strong> It finishes the edges, then places the corners, then
+        flips them — so the corner step never hits the awkward two-corner parity snag.</li>
+    </ul>
+  </div>
+
+  <ol class="steps">
+    <li><span class="n">1</span><a href="jp-01-the-trigger.html"><span class="t">The one trigger</span> &nbsp;<span class="d">— R U R' U', the move behind everything</span></a></li>
+    <li><span class="n">2</span><a href="jp-02-white-cross.html"><span class="t">The white cross</span> &nbsp;<span class="d">— drop each white edge under its centre</span></a></li>
+    <li><span class="n">3</span><a href="jp-03-white-corners.html"><span class="t">The white corners</span> &nbsp;<span class="d">— repeat the trigger until each drops in</span></a></li>
+    <li><span class="n">4</span><a href="jp-04-middle-layer.html"><span class="t">The middle layer</span> &nbsp;<span class="d">— the trigger aimed left or right</span></a></li>
+    <li><span class="n">5</span><a href="jp-05-yellow-cross.html"><span class="t">The yellow cross</span> &nbsp;<span class="d">— F (R U R' U') F'</span></a></li>
+    <li><span class="n">6</span><a href="jp-06-last-edges.html"><span class="t">Place the last edges</span> &nbsp;<span class="d">— one edge 3-cycle</span></a></li>
+    <li><span class="n">7</span><a href="jp-07-place-corners.html"><span class="t">Place the last corners</span> &nbsp;<span class="d">— the Niklas cycle</span></a></li>
+    <li><span class="n">8</span><a href="jp-08-orient-corners.html"><span class="t">Orient the last corners → solved</span> &nbsp;<span class="d">— the never-fail twist</span></a></li>
+    <li><span class="n">★</span><a href="jp-09-the-one-second-trick.html"><span class="t">Bonus: the one-second ending</span> &nbsp;<span class="d">— the last 3 edges in 7 moves, with the hidden middle slice</span></a></li>
+  </ol>
+
+  <footer>
+    <p>Credit: this method follows <a href="https://www.youtube.com/watch?v=7Ron6MN45LY" target="_blank" rel="noopener">J Perm's beginner tutorial</a> (the most-watched cube tutorial online).</p>
+  </footer>
+</div>
+  <script src="home.js?v=1"></script>
+  <script src="timer.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>The white corners — Method 2: J Perm beginner</title>
+<link rel="stylesheet" href="jp.css">
+</head>
+<body>
+<nav class="lnav">
+  <a href="jp-02-white-cross.html">◀ Step 2</a>
+  <a href="jp-index.html">⌂ Method 2</a>
+  <span class="sp"></span>
+  <a href="jp-04-middle-layer.html">Step 4 — next ▶</a>
+</nav>
+<div class="wrap">
+  <p class="kicker">Method 2 · J Perm beginner · Step 3 of 8</p>
+  <h1>The white corners</h1>
+  <p class="mission">Put a white corner above its slot, then repeat the trigger until it drops in.</p>
+
+  <h2>Find it, park it, trigger it</h2>
+  <p>Look at the top for a corner with white on it, then check its other two colours — that's where it needs to go, between those three centres. Spin the top until the corner sits directly above that home slot.</p>
+  <p>Now insert it with <span class="trigger-badge">the four moves with your right hand</span> — <strong>R U R' U'</strong> for a slot on the right, or do it with your left hand, <strong>L' U' L U</strong>, for one on the left. Sometimes you'll have to repeat it before the corner ends up solved — it lands after 1, 3, or 5 reps. No new moves, only the one you already know.</p>
+
+  <div class="callout">A white corner stuck down in the bottom but in the wrong place or twisted? Take it out with the same four moves to kick it up to the top, then park it and reinsert it cleanly.</div>
+
+  <!-- demo trainer -->
+  <div class="trainer">
+    <div class="cube" id="cubeA"></div>
+    <p class="hint">drag to rotate · the trigger drops a white corner into place</p>
+    <div class="badge-wrap"><span class="badge" id="badgeA">—</span></div>
+    <div class="badge-sub" id="subA">press ▶ to play the turn</div>
+    <div class="status" id="statusA">The white layer isn't finished — a white corner still needs to drop in. Press ▶ to park it over its slot and trigger it home.</div>
+    <div class="stepcount" id="countA">Turn 0 of 4</div>
+    <div class="util">
+      <button class="u" id="backA">◀ Back</button>
+      <button class="u" id="repeatA">↻ Repeat turn</button>
+      <button class="u go" id="nextA">▶ Next turn</button>
+      <button class="u" id="resetA">⟲ Start over</button>
+    </div>
+    <div class="speed">🐢 slow <input type="range" id="speedA" min="1" max="10" value="3"> fast 🐇</div>
+  </div>
+
+  <p>Done all four white corners and the whole first layer is finished. Flip the cube so white stays on the bottom — yellow is on top for everything ahead.</p>
+  <nav class="lnav" style="border-bottom:none;border-top:1px solid var(--rule);margin-top:1.4rem;">
+    <a href="jp-02-white-cross.html">◀ Step 2</a> <a href="jp-index.html">⌂ Method 2</a><span class="sp"></span> <a href="jp-04-middle-layer.html">Step 4 — next ▶</a>
+  </nav>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+  onerror="document.getElementById('cubeA').innerHTML='&lt;p style=\'padding:1.5rem;text-align:center;color:#b03a2e\'&gt;Could not load the 3D engine — check internet and reload.&lt;/p&gt;'"></script>
+<script src="cube3d.js?v=14-slices"></script>
+<script src="stepper.js?v=3-slices"></script>
+<script>
+  makeStepper({ id:'A',
+    setup:["U","R","U'","R'","U'","F'","U","F","U","R","U'","L'","U","R'","U'","L","R","U'","R'","U"],
+    intro: "The white layer isn't finished — a white corner still needs to drop in. Press ▶ to park it over its slot and trigger it home.",
+    done:  "In it goes — white pointing down, both side colours matching their centres. That places the last white corner, so the whole white layer is done. The middle and top are still scrambled — that's what's next. It's just the four moves with your right hand, R U R', repeated if a corner resists.",
+    steps:[
+      { mv:"U'", say:"U-dash — park the corner directly above its home slot, between its two matching centres." },
+      { mv:"R",  say:"R — open the slot: the right face lifts." },
+      { mv:"U",  say:"U — spin the top to swing the corner over the opening." },
+      { mv:"R'", say:"R-dash — the right face drops, tucking the corner in. Solved." }
+    ]
+  });
+</script>
+  <script src="home.js?v=1"></script>
+  <script src="timer.js?v=2"></script>
+</body>
+</html>
